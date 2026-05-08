@@ -37,11 +37,15 @@ public class ProfileActivity extends AppCompatActivity {
         userEmailText = findViewById(R.id.userEmailText);
         TextView lastLoginText = findViewById(R.id.lastLoginText);
         Button logoutBtn = findViewById(R.id.logoutButton);
+        TextView backBtn = findViewById(R.id.backButton);
         RecyclerView recyclerView = findViewById(R.id.historyRecyclerView);
 
         auth = FirebaseAuth.getInstance();
         db = FirebaseFirestore.getInstance();
         SharedPreferences prefs = getSharedPreferences("AppPrefs", Context.MODE_PRIVATE);
+
+        // Returns to the previous screen
+        backBtn.setOnClickListener(v -> finish());
 
         // Signs out the user and redirects to LoginActivity
         logoutBtn.setOnClickListener(v -> {
@@ -71,6 +75,17 @@ public class ProfileActivity extends AppCompatActivity {
                         .setPositiveButton("Delete", (dialog, which) -> deleteRide(ride))
                         .setNegativeButton("Cancel", null)
                         .show();
+            });
+
+            // Opens the detail view when a ride is clicked
+            adapter.setOnItemClickListener(ride -> {
+                Intent intent = new Intent(this, RideDetailActivity.class);
+                intent.putExtra("docId", ride.getDocumentId());
+                intent.putExtra("origin", ride.getOrigin());
+                intent.putExtra("destination", ride.getDestination());
+                intent.putExtra("user", ride.getUser());
+                intent.putExtra("status", ride.getStatus());
+                startActivity(intent);
             });
 
             loadUserHistory(user.getEmail());
@@ -107,7 +122,7 @@ public class ProfileActivity extends AppCompatActivity {
 
     // Deletes a specific ride record from the Firestore collection
     private void deleteRide(Ride ride) {
-        String collection = ride.getType().equals("request") ? "requests" : "offers";
+        String collection = "request".equals(ride.getType()) ? "requests" : "offers";
         db.collection(collection).document(ride.getDocumentId()).delete()
                 .addOnSuccessListener(aVoid -> {
                     Toast.makeText(this, "Deleted successfully", Toast.LENGTH_SHORT).show();

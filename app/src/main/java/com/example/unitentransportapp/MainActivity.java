@@ -3,6 +3,7 @@ package com.example.unitentransportapp;
 import android.content.Intent;
 import android.os.Bundle;
 import android.widget.Button;
+import android.widget.TextView;
 import androidx.appcompat.app.AppCompatActivity;
 import com.google.firebase.auth.FirebaseAuth;
 
@@ -26,6 +27,10 @@ public class MainActivity extends AppCompatActivity {
 
         Button passengerBtn = findViewById(R.id.passengerButton);
         Button driverBtn = findViewById(R.id.driverButton);
+        TextView backBtn = findViewById(R.id.backButton);
+
+        // Closes the application
+        backBtn.setOnClickListener(v -> finish());
 
         // Navigates to PassengerActivity when the passenger button is clicked
         passengerBtn.setOnClickListener(v -> startActivity(new Intent(MainActivity.this, PassengerActivity.class)));

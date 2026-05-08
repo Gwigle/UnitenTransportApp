@@ -1,5 +1,6 @@
 package com.example.unitentransportapp;
 
+import android.content.Intent;
 import android.os.Bundle;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.recyclerview.widget.LinearLayoutManager;
@@ -15,45 +16,52 @@ public class ListingsActivity extends AppCompatActivity {
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
-        // Initializes the activity for viewing all available ride requests and offers
+        // Displays all active ride requests in a Grab-style marketplace
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_listings);
 
-        // Sets up bottom navigation for the listings screen
         NavigationHelper.setupBottomNavigation(this, R.id.nav_listings);
 
-        RecyclerView recyclerView = findViewById(R.id.rideRecyclerView);
+        findViewById(R.id.backButton).setOnClickListener(v -> finish());
+
         rideList = new ArrayList<>();
         adapter = new RideAdapter(rideList);
+        
+        RecyclerView recyclerView = findViewById(R.id.rideRecyclerView);
         recyclerView.setLayoutManager(new LinearLayoutManager(this));
         recyclerView.setAdapter(adapter);
 
-        FirebaseFirestore db = FirebaseFirestore.getInstance();
-
-        // Fetches ride requests from Firestore and populates the list
-        db.collection("requests").get().addOnSuccessListener(query -> {
-            for (DocumentSnapshot doc : query) {
-                Ride ride = doc.toObject(Ride.class);
-                if (ride != null) {
-                    ride.setDocumentId(doc.getId());
-                    ride.setType("request");
-                    rideList.add(ride);
-                }
-            }
-            adapter.notifyDataSetChanged();
+        // When a ride is clicked, it opens the detail view (offers for passengers, info for drivers)
+        adapter.setOnItemClickListener(ride -> {
+            Intent intent = new Intent(this, RideDetailActivity.class);
+            intent.putExtra("docId", ride.getDocumentId());
+            intent.putExtra("origin", ride.getOrigin());
+            intent.putExtra("destination", ride.getDestination());
+            intent.putExtra("user", ride.getUser());
+            intent.putExtra("status", ride.getStatus());
+            startActivity(intent);
         });
 
-        // Fetches ride offers from Firestore and populates the list
-        db.collection("offers").get().addOnSuccessListener(query -> {
-            for (DocumentSnapshot doc : query) {
-                Ride ride = doc.toObject(Ride.class);
-                if (ride != null) {
-                    ride.setDocumentId(doc.getId());
-                    ride.setType("offer");
-                    rideList.add(ride);
-                }
-            }
-            adapter.notifyDataSetChanged();
-        });
+        loadAllSearchingRides();
+    }
+
+    // Fetches all rides that are currently "searching" for drivers
+    private void loadAllSearchingRides() {
+        FirebaseFirestore.getInstance().collection("requests")
+                .whereEqualTo("status", "searching")
+                .addSnapshotListener((value, error) -> {
+                    if (value != null) {
+                        rideList.clear();
+                        for (DocumentSnapshot doc : value) {
+                            Ride ride = doc.toObject(Ride.class);
+                            if (ride != null) {
+                                ride.setDocumentId(doc.getId());
+                                ride.setType("request");
+                                rideList.add(ride);
+                            }
+                        }
+                        adapter.notifyDataSetChanged();
+                    }
+                });
     }
 }

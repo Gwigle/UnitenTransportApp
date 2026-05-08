@@ -1,77 +1,110 @@
 package com.example.unitentransportapp;
 
 import android.os.Bundle;
+import android.view.LayoutInflater;
+import android.view.View;
 import android.widget.Button;
 import android.widget.EditText;
 import android.widget.TextView;
 import android.widget.Toast;
+import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.recyclerview.widget.LinearLayoutManager;
+import androidx.recyclerview.widget.RecyclerView;
 import com.google.firebase.auth.FirebaseAuth;
 import com.google.firebase.auth.FirebaseUser;
+import com.google.firebase.firestore.DocumentSnapshot;
 import com.google.firebase.firestore.FirebaseFirestore;
+import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 
 public class DriverActivity extends AppCompatActivity {
-    private EditText carPlateInput, carDetailsInput, priceInput;
     private FirebaseFirestore db;
+    private RideAdapter adapter;
+    private List<Ride> passengerRequests;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
-        // Initializes the activity for drivers to post ride offers
+        // Initializes the marketplace for drivers to see passengers
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_driver);
 
-        carPlateInput = findViewById(R.id.carPlateInput);
-        carDetailsInput = findViewById(R.id.carDetailsInput);
-        priceInput = findViewById(R.id.priceInput);
-        Button submitBtn = findViewById(R.id.submitOfferButton);
-        TextView backBtn = findViewById(R.id.backButton);
         db = FirebaseFirestore.getInstance();
+        passengerRequests = new ArrayList<>();
+        adapter = new RideAdapter(passengerRequests);
+        
+        RecyclerView recyclerView = findViewById(R.id.passengerRequestList);
+        recyclerView.setLayoutManager(new LinearLayoutManager(this));
+        recyclerView.setAdapter(adapter);
 
-        // Returns to the previous screen
+        TextView backBtn = findViewById(R.id.backButton);
         backBtn.setOnClickListener(v -> finish());
 
-        // Validates input and saves the driver's ride offer to Firestore
+        // When a driver taps a passenger, they can submit an offer
+        adapter.setOnItemClickListener(ride -> showOfferDialog(ride));
+
+        loadSearchingPassengers();
+    }
+
+    // Fetches all passengers currently searching for a ride
+    private void loadSearchingPassengers() {
+        db.collection("requests")
+                .whereEqualTo("status", "searching")
+                .addSnapshotListener((value, error) -> {
+                    if (value != null) {
+                        passengerRequests.clear();
+                        for (DocumentSnapshot doc : value) {
+                            Ride ride = doc.toObject(Ride.class);
+                            if (ride != null) {
+                                ride.setDocumentId(doc.getId());
+                                ride.setType("request");
+                                passengerRequests.add(ride);
+                            }
+                        }
+                        adapter.notifyDataSetChanged();
+                    }
+                });
+    }
+
+    // Displays a popup for the driver to enter their bidding price
+    private void showOfferDialog(Ride request) {
+        View dialogView = LayoutInflater.from(this).inflate(R.layout.dialog_driver_offer, null);
+        AlertDialog dialog = new AlertDialog.Builder(this).setView(dialogView).create();
+
+        EditText priceInput = dialogView.findViewById(R.id.offerPriceInput);
+        EditText detailsInput = dialogView.findViewById(R.id.offerDetailsInput);
+        Button submitBtn = dialogView.findViewById(R.id.btnSubmitOffer);
+
         submitBtn.setOnClickListener(v -> {
-            Toast.makeText(this, "Submitting...", Toast.LENGTH_SHORT).show();
-            String plate = carPlateInput.getText().toString().trim();
-            String details = carDetailsInput.getText().toString().trim();
             String price = priceInput.getText().toString().trim();
+            String details = detailsInput.getText().toString().trim();
 
-            // Check for empty fields
-            if (plate.isEmpty() || details.isEmpty() || price.isEmpty()) {
-                Toast.makeText(this, getString(R.string.error_fill_fields), Toast.LENGTH_SHORT).show();
-                return;
-            }
-
-            // Validate that price is a number
-            try {
-                Double.parseDouble(price);
-            } catch (NumberFormatException e) {
-                Toast.makeText(this, getString(R.string.error_invalid_number), Toast.LENGTH_SHORT).show();
+            if (price.isEmpty() || details.isEmpty()) {
+                Toast.makeText(this, "Please fill all fields", Toast.LENGTH_SHORT).show();
                 return;
             }
 
             FirebaseUser user = FirebaseAuth.getInstance().getCurrentUser();
-            if (user != null && user.getEmail() != null) {
+            if (user != null) {
                 Map<String, Object> offer = new HashMap<>();
-                offer.put("plate", plate);
-                offer.put("details", details);
+                offer.put("requestId", request.getDocumentId());
                 offer.put("price", price);
+                offer.put("details", details);
                 offer.put("user", user.getEmail());
+                offer.put("status", "pending");
                 offer.put("type", "offer");
+                offer.put("origin", request.getOrigin());
+                offer.put("destination", request.getDestination());
 
-                // Save to Firebase Firestore
-                db.collection("offers").add(offer)
-                        .addOnSuccessListener(docRef -> {
-                            Toast.makeText(this, "Offer saved successfully!", Toast.LENGTH_SHORT).show();
-                            finish(); // Close activity after success
-                        })
-                        .addOnFailureListener(e -> Toast.makeText(this, "Error: " + e.getMessage(), Toast.LENGTH_LONG).show());
-            } else {
-                Toast.makeText(this, "User session expired. Please login again.", Toast.LENGTH_SHORT).show();
+                db.collection("offers").add(offer).addOnSuccessListener(doc -> {
+                    Toast.makeText(this, "Offer sent to passenger!", Toast.LENGTH_SHORT).show();
+                    dialog.dismiss();
+                });
             }
         });
+
+        dialog.show();
     }
 }

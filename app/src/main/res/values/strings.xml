@@ -66,4 +66,14 @@
     <string name="my_history_title">My History</string>
     <string name="back_btn">← Back</string>
 
+    <!-- Page Titles -->
+    <string name="title_login">LOGIN</string>
+    <string name="title_register">REGISTER</string>
+    <string name="title_main">DASHBOARD</string>
+    <string name="title_driver">DRIVER MODE</string>
+    <string name="title_passenger">PASSENGER MODE</string>
+    <string name="title_listings">MARKETPLACE</string>
+    <string name="title_profile">USER PROFILE</string>
+    <string name="title_ride_detail">RIDE DETAILS</string>
+
 </resources>

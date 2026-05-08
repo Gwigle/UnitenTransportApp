@@ -1,68 +1,106 @@
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:orientation="vertical"
-    android:padding="24dp"
-    android:paddingTop="80dp"
-    android:gravity="center"
     android:background="@color/white">
 
-    <ImageView
-        android:id="@+id/registerLogo"
-        android:layout_width="150dp"
-        android:layout_height="150dp"
-        android:src="@drawable/app_logo"
-        android:layout_marginBottom="16dp"
-        android:contentDescription="@string/app_logo_desc"/>
-
-    <TextView
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="@string/register_title"
-        android:textSize="28sp"
-        android:textStyle="bold"
-        android:textColor="@color/pink_primary"
-        android:layout_marginBottom="32dp"/>
-
-    <EditText
-        android:id="@+id/registerEmailInput"
+    <!-- Header Box -->
+    <LinearLayout
+        android:id="@+id/headerBox"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:hint="@string/email_hint"
-        android:inputType="textEmailAddress"
-        android:background="@drawable/edit_text_bg"
-        android:layout_marginBottom="12dp"
-        android:importantForAutofill="no"/>
+        android:orientation="horizontal"
+        android:background="@color/pink_primary"
+        android:paddingTop="60dp"
+        android:paddingBottom="16dp"
+        android:paddingLeft="16dp"
+        android:paddingRight="16dp"
+        android:gravity="center_vertical">
 
-    <EditText
-        android:id="@+id/registerPasswordInput"
+        <ImageView
+            android:layout_width="40dp"
+            android:layout_height="40dp"
+            android:src="@drawable/app_logo"
+            android:layout_marginStart="8dp"
+            android:contentDescription="@string/app_logo_desc"/>
+
+        <TextView
+            android:id="@+id/pageTitle"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="@string/title_register"
+            android:textColor="@color/white"
+            android:textSize="20sp"
+            android:textStyle="bold"
+            android:gravity="center"
+            android:layout_marginEnd="48dp"/>
+    </LinearLayout>
+
+    <!-- Content Area (Middle but Upper a bit) -->
+    <LinearLayout
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:hint="@string/password_hint"
-        android:inputType="textPassword"
-        android:background="@drawable/edit_text_bg"
-        android:layout_marginBottom="24dp"
-        android:importantForAutofill="no"/>
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:orientation="vertical"
+        android:padding="24dp"
+        android:gravity="center">
 
-    <Button
-        android:id="@+id/registerBtn"
+        <ImageView
+            android:id="@+id/registerLogo"
+            android:layout_width="120dp"
+            android:layout_height="120dp"
+            android:src="@drawable/app_logo"
+            android:layout_marginBottom="16dp"
+            android:contentDescription="@string/app_logo_desc"/>
+
+        <EditText
+            android:id="@+id/registerEmailInput"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="@string/email_hint"
+            android:inputType="textEmailAddress"
+            android:background="@drawable/edit_text_bg"
+            android:layout_marginBottom="12dp"
+            android:importantForAutofill="no"/>
+
+        <EditText
+            android:id="@+id/registerPasswordInput"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="@string/password_hint"
+            android:inputType="textPassword"
+            android:background="@drawable/edit_text_bg"
+            android:layout_marginBottom="24dp"
+            android:importantForAutofill="no"/>
+
+        <Button
+            android:id="@+id/registerBtn"
+            android:layout_width="match_parent"
+            android:layout_height="56dp"
+            android:text="@string/register_btn_text"
+            android:background="@drawable/button_bg"
+            android:textColor="@color/white"
+            android:textAllCaps="false"
+            android:textSize="18sp"
+            app:backgroundTint="@null"/>
+
+        <TextView
+            android:id="@+id/backToLoginText"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/already_have_account"
+            android:layout_gravity="center_horizontal"
+            android:padding="16dp"
+            android:textColor="@color/pink_primary"
+            android:textSize="14sp"/>
+    </LinearLayout>
+
+    <!-- Spacer to push content up slightly -->
+    <View
         android:layout_width="match_parent"
-        android:layout_height="56dp"
-        android:text="@string/register_btn_text"
-        android:background="@drawable/button_bg"
-        android:textColor="@color/white"
-        android:textAllCaps="false"
-        android:textSize="18sp"
-        app:backgroundTint="@null"
-        xmlns:app="http://schemas.android.com/apk/res-auto"/>
+        android:layout_height="0dp"
+        android:layout_weight="0.3"/>
 
-    <TextView
-        android:id="@+id/backToLoginText"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="@string/already_have_account"
-        android:layout_gravity="center_horizontal"
-        android:padding="16dp"
-        android:textColor="@color/pink_primary"
-        android:textSize="14sp"/>
 </LinearLayout>
