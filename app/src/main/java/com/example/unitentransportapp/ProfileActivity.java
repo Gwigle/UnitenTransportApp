@@ -46,6 +46,7 @@ public class ProfileActivity extends AppCompatActivity {
         // Signs out the user and redirects to LoginActivity
         logoutBtn.setOnClickListener(v -> {
             auth.signOut();
+            Toast.makeText(this, "Signed out successfully", Toast.LENGTH_SHORT).show();
             startActivity(new Intent(ProfileActivity.this, LoginActivity.class));
             finishAffinity();
         });

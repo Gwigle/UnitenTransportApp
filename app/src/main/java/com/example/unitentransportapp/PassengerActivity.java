@@ -3,6 +3,7 @@ package com.example.unitentransportapp;
 import android.os.Bundle;
 import android.widget.Button;
 import android.widget.EditText;
+import android.widget.TextView;
 import android.widget.Toast;
 import androidx.appcompat.app.AppCompatActivity;
 import com.google.firebase.auth.FirebaseAuth;
@@ -24,10 +25,15 @@ public class PassengerActivity extends AppCompatActivity {
         destinationInput = findViewById(R.id.destinationInput);
         passengerCountInput = findViewById(R.id.passengerCountInput);
         Button submitBtn = findViewById(R.id.submitRequestButton);
+        TextView backBtn = findViewById(R.id.backButton);
         db = FirebaseFirestore.getInstance();
+
+        // Returns to the previous screen
+        backBtn.setOnClickListener(v -> finish());
 
         // Validates input and saves the passenger's ride request to Firestore
         submitBtn.setOnClickListener(v -> {
+            Toast.makeText(this, "Submitting...", Toast.LENGTH_SHORT).show();
             String destination = destinationInput.getText().toString().trim();
             String count = passengerCountInput.getText().toString().trim();
 

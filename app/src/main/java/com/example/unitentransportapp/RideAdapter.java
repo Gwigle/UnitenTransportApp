@@ -4,6 +4,7 @@ import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.TextView;
+import android.widget.Toast;
 import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
 import java.util.List;
@@ -48,6 +49,12 @@ public class RideAdapter extends RecyclerView.Adapter<RideAdapter.RideViewHolder
             holder.text1.setText(holder.itemView.getContext().getString(R.string.display_offer_driver, ride.getPlate()));
             holder.text2.setText(holder.itemView.getContext().getString(R.string.display_car_price, ride.getDetails(), ride.getPrice()));
         }
+
+        // Handles short click to "Accept" a ride
+        holder.itemView.setOnClickListener(v -> {
+            String msg = "request".equals(ride.getType()) ? "Interested in this request!" : "Interested in this offer!";
+            Toast.makeText(holder.itemView.getContext(), msg, Toast.LENGTH_SHORT).show();
+        });
 
         // Sets up long-click listener to trigger the delete confirmation dialog
         holder.itemView.setOnLongClickListener(v -> {

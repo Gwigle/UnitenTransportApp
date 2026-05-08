@@ -7,6 +7,16 @@
     android:background="@color/white">
 
     <TextView
+        android:id="@+id/backButton"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="@string/back_btn"
+        android:textSize="18sp"
+        android:textColor="@color/pink_primary"
+        android:paddingBottom="16dp"
+        android:textStyle="bold"/>
+
+    <TextView
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:text="@string/passenger_request_title"
@@ -20,6 +30,7 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:hint="@string/destination_hint"
+        android:inputType="textPostalAddress"
         android:background="@drawable/edit_text_bg"
         android:layout_marginBottom="12dp"
         android:importantForAutofill="no"/>

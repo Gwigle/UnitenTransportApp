@@ -10,7 +10,7 @@
         android:layout_above="@id/bottomNavigation"
         android:orientation="vertical"
         android:padding="16dp"
-        android:paddingTop="48dp">
+        android:paddingTop="80dp">
 
         <TextView
             android:id="@+id/userEmailText"
