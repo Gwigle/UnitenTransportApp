@@ -1,0 +1,55 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:padding="24dp"
+    android:paddingTop="48dp"
+    android:background="@color/white">
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="@string/driver_offer_title"
+        android:textSize="24sp"
+        android:textStyle="bold"
+        android:textColor="@color/pink_primary"
+        android:paddingBottom="24dp"/>
+
+    <EditText
+        android:id="@+id/carPlateInput"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="@string/car_plate_hint"
+        android:background="@drawable/edit_text_bg"
+        android:layout_marginBottom="12dp"
+        android:importantForAutofill="no"/>
+
+    <EditText
+        android:id="@+id/carDetailsInput"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="@string/car_details_hint"
+        android:background="@drawable/edit_text_bg"
+        android:layout_marginBottom="12dp"
+        android:importantForAutofill="no"/>
+
+    <EditText
+        android:id="@+id/priceInput"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="@string/price_hint"
+        android:inputType="numberDecimal"
+        android:background="@drawable/edit_text_bg"
+        android:layout_marginBottom="24dp"
+        android:importantForAutofill="no"/>
+
+    <Button
+        android:id="@+id/submitOfferButton"
+        android:layout_width="match_parent"
+        android:layout_height="56dp"
+        android:text="@string/submit_offer_btn"
+        android:background="@drawable/button_bg"
+        android:textColor="@color/white"
+        xmlns:app="http://schemas.android.com/apk/res-auto"
+        app:backgroundTint="@null"/>
+</LinearLayout>

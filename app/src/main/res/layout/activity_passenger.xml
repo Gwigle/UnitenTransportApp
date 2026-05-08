@@ -1,0 +1,46 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:padding="24dp"
+    android:paddingTop="48dp"
+    android:background="@color/white">
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="@string/passenger_request_title"
+        android:textSize="24sp"
+        android:textStyle="bold"
+        android:textColor="@color/pink_primary"
+        android:paddingBottom="24dp"/>
+
+    <EditText
+        android:id="@+id/destinationInput"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="@string/destination_hint"
+        android:background="@drawable/edit_text_bg"
+        android:layout_marginBottom="12dp"
+        android:importantForAutofill="no"/>
+
+    <EditText
+        android:id="@+id/passengerCountInput"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="@string/passenger_count_hint"
+        android:inputType="number"
+        android:background="@drawable/edit_text_bg"
+        android:layout_marginBottom="24dp"
+        android:importantForAutofill="no"/>
+
+    <Button
+        android:id="@+id/submitRequestButton"
+        android:layout_width="match_parent"
+        android:layout_height="56dp"
+        android:text="@string/submit_request_btn"
+        android:background="@drawable/button_bg"
+        android:textColor="@color/white"
+        xmlns:app="http://schemas.android.com/apk/res-auto"
+        app:backgroundTint="@null"/>
+</LinearLayout>

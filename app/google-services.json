@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "437745611152",
+    "project_id": "unitentransportapp-cseb5113",
+    "storage_bucket": "unitentransportapp-cseb5113.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:437745611152:android:ee6e7a35dd84b4c49ac315",
+        "android_client_info": {
+          "package_name": "com.example.unitentransportapp"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAkqji_uvss4RgiSAM5EQvvTz08iBwlaMA"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

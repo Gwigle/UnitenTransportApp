@@ -1,0 +1,68 @@
+<resources>
+    <string name="app_name">UnitenTransportApp</string>
+    <string name="action_settings">Settings</string>
+
+    <!-- Main Activity -->
+    <string name="welcome_msg">Welcome to Uniten Transport App</string>
+    <string name="btn_passenger">I Need a Ride</string>
+    <string name="btn_driver">I Am a Driver</string>
+
+    <!-- Login Activity -->
+    <string name="email_hint">Email</string>
+    <string name="password_hint">Password</string>
+    <string name="login_btn_text">Login</string>
+    <string name="no_account_text">Don\'t have an account? Register</string>
+    <string name="forgot_password_text">Forgot Password?</string>
+    <string name="error_locked_out">Too many failed attempts. Try again later.</string>
+    <string name="reset_email_sent">Password reset email sent!</string>
+    <string name="error_invalid_email">Please enter a valid email</string>
+
+    <!-- Register Activity -->
+    <string name="register_title">Create Account</string>
+    <string name="register_btn_text">Register</string>
+    <string name="already_have_account">Already have an account? Login</string>
+    <string name="error_fill_fields">Please fill all fields</string>
+    <string name="error_password_length">Password must be at least 6 characters</string>
+    <string name="error_password_requirement">Password must contain a letter and a number</string>
+    <string name="registration_success">Registration successful</string>
+    <string name="registration_failed">Registration failed: %1$s</string>
+    <string name="last_login_label">Last Login: %1$s</string>
+
+    <!-- Passenger Activity -->
+    <string name="passenger_request_title">Passenger Request</string>
+    <string name="destination_hint">Enter Destination</string>
+    <string name="passenger_count_hint">Number of Passengers</string>
+    <string name="submit_request_btn">Submit Request</string>
+
+    <!-- Driver Activity -->
+    <string name="driver_offer_title">Driver Offer</string>
+    <string name="car_plate_hint">Car Plate Number</string>
+    <string name="car_details_hint">Car Details (Type/Colour)</string>
+    <string name="price_hint">Price</string>
+    <string name="submit_offer_btn">Submit Offer</string>
+
+    <!-- Profile Activity -->
+    <string name="user_email_label">User Email</string>
+    <string name="logged_in_as">Logged in as: %1$s</string>
+
+    <!-- Listings Activity -->
+    <string name="available_rides_title">Available Rides</string>
+
+    <!-- Ride Adapter / Display Strings -->
+    <string name="display_destination">Destination: %1$s</string>
+    <string name="display_passengers">Passengers: %1$s</string>
+    <string name="display_driver">Driver: %1$s</string>
+    <string name="display_car_price">Car: %1$s RM%2$s</string>
+    <string name="display_request_destination">[REQUEST] Destination: %1$s</string>
+    <string name="display_offer_driver">[OFFER] Driver: %1$s</string>
+    <string name="app_logo_desc">App Logo</string>
+    <string name="error_invalid_number">Please enter a valid number</string>
+
+    <!-- Bottom Nav -->
+    <string name="nav_home">Home</string>
+    <string name="nav_rides">Rides</string>
+    <string name="nav_account">Account</string>
+    <string name="logout_text">Logout</string>
+    <string name="my_history_title">My History</string>
+
+</resources>
