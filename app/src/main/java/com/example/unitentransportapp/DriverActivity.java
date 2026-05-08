@@ -43,7 +43,7 @@ public class DriverActivity extends AppCompatActivity {
         backBtn.setOnClickListener(v -> finish());
 
         // When a driver taps a passenger, they can submit an offer
-        adapter.setOnItemClickListener(ride -> showOfferDialog(ride));
+        adapter.setOnItemClickListener(this::showOfferDialog);
 
         loadSearchingPassengers();
     }
@@ -74,14 +74,18 @@ public class DriverActivity extends AppCompatActivity {
         AlertDialog dialog = new AlertDialog.Builder(this).setView(dialogView).create();
 
         EditText priceInput = dialogView.findViewById(R.id.offerPriceInput);
-        EditText detailsInput = dialogView.findViewById(R.id.offerDetailsInput);
+        EditText vehicleInput = dialogView.findViewById(R.id.offerVehicleInput);
+        EditText colorInput = dialogView.findViewById(R.id.offerColorInput);
+        EditText plateInput = dialogView.findViewById(R.id.offerPlateInput);
         Button submitBtn = dialogView.findViewById(R.id.btnSubmitOffer);
 
         submitBtn.setOnClickListener(v -> {
             String price = priceInput.getText().toString().trim();
-            String details = detailsInput.getText().toString().trim();
+            String vehicle = vehicleInput.getText().toString().trim();
+            String color = colorInput.getText().toString().trim();
+            String plate = plateInput.getText().toString().trim();
 
-            if (price.isEmpty() || details.isEmpty()) {
+            if (price.isEmpty() || vehicle.isEmpty() || color.isEmpty() || plate.isEmpty()) {
                 Toast.makeText(this, "Please fill all fields", Toast.LENGTH_SHORT).show();
                 return;
             }
@@ -91,7 +95,9 @@ public class DriverActivity extends AppCompatActivity {
                 Map<String, Object> offer = new HashMap<>();
                 offer.put("requestId", request.getDocumentId());
                 offer.put("price", price);
-                offer.put("details", details);
+                offer.put("vehicle", vehicle);
+                offer.put("color", color);
+                offer.put("plate", plate);
                 offer.put("user", user.getEmail());
                 offer.put("status", "pending");
                 offer.put("type", "offer");

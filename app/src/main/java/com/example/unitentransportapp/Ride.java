@@ -9,8 +9,10 @@ public class Ride {
     private String destination; // Drop-off location
     private String passengers;  // Number of people
     private String plate;       // Driver's car plate
-    private String details;     // Car colour/model
+    private String details;     // Additional notes
     private String price;       // Offered price
+    private String color;       // Car color
+    private String vehicle;     // Car model/type
     private String user;        // Creator's email
     private String documentId;  // Firestore ID
     private String type;        // "request" or "offer"
@@ -37,6 +39,12 @@ public class Ride {
 
     public String getPrice() { return price; }
     public void setPrice(String price) { this.price = price; }
+
+    public String getColor() { return color; }
+    public void setColor(String color) { this.color = color; }
+
+    public String getVehicle() { return vehicle; }
+    public void setVehicle(String vehicle) { this.vehicle = vehicle; }
 
     public String getUser() { return user; }
     public void setUser(String user) { this.user = user; }

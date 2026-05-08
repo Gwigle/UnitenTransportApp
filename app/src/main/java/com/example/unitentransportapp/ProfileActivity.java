@@ -68,14 +68,12 @@ public class ProfileActivity extends AppCompatActivity {
             recyclerView.setAdapter(adapter);
 
             // Opens a confirmation dialog when the user attempts to delete a ride history entry
-            adapter.setOnDeleteClickListener(ride -> {
-                new AlertDialog.Builder(this)
-                        .setTitle("Delete Entry")
-                        .setMessage("Are you sure you want to delete this ride?")
-                        .setPositiveButton("Delete", (dialog, which) -> deleteRide(ride))
-                        .setNegativeButton("Cancel", null)
-                        .show();
-            });
+            adapter.setOnDeleteClickListener(ride -> new AlertDialog.Builder(this)
+                    .setTitle("Delete Entry")
+                    .setMessage("Are you sure you want to delete this ride?")
+                    .setPositiveButton("Delete", (dialog, which) -> deleteRide(ride))
+                    .setNegativeButton("Cancel", null)
+                    .show());
 
             // Opens the detail view when a ride is clicked
             adapter.setOnItemClickListener(ride -> {

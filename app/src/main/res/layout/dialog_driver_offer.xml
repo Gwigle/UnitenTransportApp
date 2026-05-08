@@ -8,7 +8,7 @@
     <TextView
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:text="Send Offer to Passenger"
+        android:text="@string/dialog_offer_title"
         android:textSize="20sp"
         android:textStyle="bold"
         android:textColor="@color/pink_primary"
@@ -18,24 +18,48 @@
         android:id="@+id/offerPriceInput"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:hint="Your Price (e.g. 10)"
+        android:hint="@string/hint_price"
         android:inputType="numberDecimal"
         android:background="@drawable/edit_text_bg"
-        android:layout_marginBottom="12dp"/>
+        android:layout_marginBottom="12dp"
+        android:padding="12dp"
+        android:importantForAutofill="no"/>
 
     <EditText
-        android:id="@+id/offerDetailsInput"
+        android:id="@+id/offerVehicleInput"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:hint="Car Details (e.g. Pink Myvi)"
+        android:hint="@string/hint_vehicle"
         android:background="@drawable/edit_text_bg"
-        android:layout_marginBottom="24dp"/>
+        android:layout_marginBottom="12dp"
+        android:padding="12dp"
+        android:importantForAutofill="no"/>
+
+    <EditText
+        android:id="@+id/offerColorInput"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="@string/hint_color"
+        android:background="@drawable/edit_text_bg"
+        android:layout_marginBottom="12dp"
+        android:padding="12dp"
+        android:importantForAutofill="no"/>
+
+    <EditText
+        android:id="@+id/offerPlateInput"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="@string/hint_plate"
+        android:background="@drawable/edit_text_bg"
+        android:layout_marginBottom="24dp"
+        android:padding="12dp"
+        android:importantForAutofill="no"/>
 
     <Button
         android:id="@+id/btnSubmitOffer"
         android:layout_width="match_parent"
         android:layout_height="56dp"
-        android:text="Send Offer"
+        android:text="@string/submit_offer_btn"
         android:background="@drawable/button_bg"
         android:textColor="@color/white"
         xmlns:app="http://schemas.android.com/apk/res-auto"

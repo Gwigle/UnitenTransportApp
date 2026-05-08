@@ -49,12 +49,12 @@
     <string name="available_rides_title">Available Rides</string>
 
     <!-- Ride Adapter / Display Strings -->
-    <string name="display_destination">Destination: %1$s</string>
-    <string name="display_passengers">Passengers: %1$s</string>
-    <string name="display_driver">Driver: %1$s</string>
-    <string name="display_car_price">Car: %1$s RM%2$s</string>
-    <string name="display_request_destination">[REQUEST] Destination: %1$s</string>
-    <string name="display_offer_driver">[OFFER] Driver: %1$s</string>
+    <string name="display_request_details">Passengers: %1$s | Posted by: %2$s</string>
+    <string name="display_offer_details">RM%1$s | %2$s (%3$s) - %4$s</string>
+    <string name="display_route_format">%1$s to %2$s</string>
+    <string name="display_driver_full_info">\n\nDriver: %1$s\nPrice: RM%2$s\nCar: %3$s (%4$s)\nPlate: %5$s\n\nStatus: Driver is on the way!</string>
+    <string name="display_trip_completed">\n\nThis trip has been completed.</string>
+    <string name="display_confirm_booking">Book this driver for RM%1$s?</string>
     <string name="app_logo_desc">App Logo</string>
     <string name="error_invalid_number">Please enter a valid number</string>
 
@@ -72,8 +72,13 @@
     <string name="title_main">DASHBOARD</string>
     <string name="title_driver">DRIVER MODE</string>
     <string name="title_passenger">PASSENGER MODE</string>
-    <string name="title_listings">MARKETPLACE</string>
+    <string name="title_listings">Ride Lists</string>
     <string name="title_profile">USER PROFILE</string>
     <string name="title_ride_detail">RIDE DETAILS</string>
+    <string name="hint_vehicle">Vehicle (e.g. Myvi)</string>
+    <string name="hint_color">Colour (e.g. Pink)</string>
+    <string name="hint_plate">No. Plate (e.g. ABC123)</string>
+    <string name="hint_price">Your Price (e.g. 10)</string>
+    <string name="dialog_offer_title">Send Offer to Passenger</string>
 
 </resources>

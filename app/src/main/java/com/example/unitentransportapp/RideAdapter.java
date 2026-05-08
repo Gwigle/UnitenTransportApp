@@ -51,10 +51,14 @@ public class RideAdapter extends RecyclerView.Adapter<RideAdapter.RideViewHolder
 
         // Logic to show different details for Offers vs Requests
         if ("request".equals(ride.getType())) {
-            String passLabel = holder.itemView.getContext().getString(R.string.display_passengers, ride.getPassengers());
-            holder.rideDetails.setText(passLabel + " | Posted by: " + ride.getUser());
+            holder.rideDetails.setText(holder.itemView.getContext().getString(R.string.display_request_details, 
+                    ride.getPassengers(), ride.getUser()));
         } else {
-            holder.rideDetails.setText("RM" + ride.getPrice() + " | Car: " + ride.getDetails());
+            String vehicle = ride.getVehicle() != null ? ride.getVehicle() : "";
+            String color = ride.getColor() != null ? ride.getColor() : "";
+            String plate = ride.getPlate() != null ? ride.getPlate() : "";
+            holder.rideDetails.setText(holder.itemView.getContext().getString(R.string.display_offer_details, 
+                    ride.getPrice(), vehicle, color, plate));
         }
 
         holder.rideStatus.setText("Status: " + (ride.getStatus() != null ? ride.getStatus() : "Pending"));
