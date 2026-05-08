@@ -61,7 +61,8 @@ public class RideAdapter extends RecyclerView.Adapter<RideAdapter.RideViewHolder
                     ride.getPrice(), vehicle, color, plate));
         }
 
-        holder.rideStatus.setText("Status: " + (ride.getStatus() != null ? ride.getStatus() : "Pending"));
+        String status = ride.getStatus() != null ? ride.getStatus() : holder.itemView.getContext().getString(R.string.status_pending);
+        holder.rideStatus.setText(holder.itemView.getContext().getString(R.string.display_status, status));
 
         // Handles clicks (for Driver Marketplace or Passenger selection)
         holder.itemView.setOnClickListener(v -> {

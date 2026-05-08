@@ -81,4 +81,7 @@
     <string name="hint_price">Your Price (e.g. 10)</string>
     <string name="dialog_offer_title">Send Offer to Passenger</string>
 
+    <string name="display_status">Status: %1$s</string>
+    <string name="status_pending">Pending</string>
+    <string name="title_ride_status">Ride Status</string>
 </resources>
